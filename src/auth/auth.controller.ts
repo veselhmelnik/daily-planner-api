@@ -8,12 +8,12 @@ import type { Response } from 'express';
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  @Post('register')
+  @Post('sign-up')
   registerNewUser(@Body() dto: RegisterDto) {
     return this.authService.registerNewUser(dto);
   }
 
-  @Post('login')
+  @Post('sign-in')
   async login(
     @Body() dto: LoginDto,
     @Res({ passthrough: true }) response: Response,
